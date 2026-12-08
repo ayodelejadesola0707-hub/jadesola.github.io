@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayodele Jadesola | Data Analyst Portfolio</title>
+<meta name="description" content="Portfolio of Ayodele Jadesola, Data Analyst skilled in Excel, SQL and Power BI.">
+
+<!--
+=====================================================================
+  HOW TO USE THIS FILE  (read me first!)
+=====================================================================
+  This is your whole website in ONE file. Open it in any browser
+  (double-click it) to preview it. To change something:
+    1. Open this file in a text editor (Notepad, VS Code, etc.).
+    2. Search (Ctrl+F) for the words  "EDIT:"  - every place you may
+       want to change is marked with a comment that starts that way.
+    3. Change the text, save, and refresh your browser.
+
+  Quick map of what to edit:
+    EDIT 1  - Profile photo
+    EDIT 2  - Project image
+    EDIT 3  - Project title
+    EDIT 4  - Project description
+    EDIT 5  - Project link
+    EDIT 6  - How to ADD more projects (copy and paste a card)
+    EDIT 7  - Contact details & social links
+    EDIT 8  - Colours (optional)
+
+  Your images go in the "images" folder next to this file.
+=====================================================================
+-->
+
+<!-- Fonts and icons load from the internet (CDN). You need to be online for them to appear. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ===================================================================
+   EDIT 8 (optional): COLOURS
+   Change a colour once here and it updates across the whole site.
+   --accent is the blue used for links, buttons and highlights.
+   =================================================================== */
+:root {
+  --accent: #5e81ac;
+  --accent-dark: #4c6a8f;
+  --text: #3d4449;
+  --heading: #2b3036;
+  --border: #e4e7ea;
+  --soft: #f5f7f9;
+  --sidebar-w: 300px;
+  --header-h: 72px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+body {
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 17px; line-height: 1.7; color: var(--text); background: #fff;
+}
+h1, h2, h3 { font-family: "Source Serif 4", serif; color: var(--heading); line-height: 1.25; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Fixed left sidebar ---------- */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+  background: var(--soft); border-right: 1px solid var(--border);
+  padding: 2.5rem 2rem; display: flex; flex-direction: column; z-index: 20;
+}
+.sidebar .name { font-family: "Source Serif 4", serif; font-size: 1.7rem; font-weight: 700; color: var(--heading); line-height: 1.2; }
+.sidebar .job { margin-top: .6rem; font-size: .98rem; color: #6b747c; }
+.sidebar nav { margin-top: 2.5rem; border-top: 1px solid var(--border); }
+.sidebar nav a {
+  display: block; padding: .85rem 0; border-bottom: 1px solid var(--border);
+  color: var(--heading); font-weight: 600; letter-spacing: .02em;
+}
+.sidebar nav a:hover, .sidebar nav a.active { color: var(--accent); padding-left: .4rem; transition: padding .2s; }
+.sidebar .social-bottom { margin-top: auto; }
+
+/* ---------- Social icons (used in sidebar and header) ---------- */
+.social { display: flex; gap: .6rem; list-style: none; }
+.social a {
+  width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  color: #6b747c; border: 1px solid var(--border); background: #fff; transition: all .2s;
+}
+.social a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---------- Main area ---------- */
+.main { margin-left: var(--sidebar-w); }
+.topbar {
+  position: sticky; top: 0; z-index: 10; height: var(--header-h); background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 3rem;
+}
+.logo { font-family: "Source Serif 4", serif; font-size: 1.5rem; font-weight: 700; color: var(--heading); }
+.logo span { color: var(--accent); }
+.wrap { max-width: 1050px; padding: 0 3rem; margin: 0 auto; }
+section { padding: 4.5rem 0 1rem; }
+h2.section-title { font-size: 2rem; padding-bottom: .6rem; margin-bottom: 2rem; border-bottom: 3px solid var(--accent); display: inline-block; }
+
+/* ---------- Banner ---------- */
+.banner { display: flex; align-items: center; gap: 3.5rem; padding-top: 4rem; }
+.banner-text { flex: 1; }
+.banner h1 { font-size: 2.8rem; margin-bottom: 1.2rem; }
+.banner p { margin-bottom: 1.5rem; }
+.btn {
+  display: inline-block; background: var(--accent); color: #fff; font-weight: 600; letter-spacing: .02em;
+  padding: .7rem 1.6rem; border-radius: 4px; transition: background .2s;
+}
+.btn:hover { background: var(--accent-dark); color: #fff; }
+.photo {
+  width: 300px; height: 300px; flex-shrink: 0; border-radius: 50%; overflow: hidden;
+  background: var(--soft); border: 6px solid #fff; box-shadow: 0 0 0 2px var(--accent);
+  display: flex; align-items: center; justify-content: center; color: #aab2ba; font-size: 6rem;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Project cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+.card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #fff; display: flex; flex-direction: column; transition: box-shadow .2s; }
+.card:hover { box-shadow: 0 6px 20px rgba(60,70,80,.12); }
+.card img { width: 100%; height: 180px; object-fit: cover; display: block; background: var(--soft); }
+.card-body { padding: 1.3rem; display: flex; flex-direction: column; flex: 1; }
+.card h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+.card p { font-size: .98rem; margin-bottom: 1.2rem; flex: 1; }
+.card .btn { align-self: flex-start; padding: .5rem 1.2rem; font-size: .95rem; }
+
+/* ---------- Contact ---------- */
+.contact-list { list-style: none; max-width: 520px; }
+.contact-list li { display: flex; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--border); }
+.contact-list i { width: 22px; text-align: center; color: var(--accent); font-size: 1.15rem; }
+
+/* ---------- Footer ---------- */
+footer { margin-top: 5rem; padding: 2rem 0; border-top: 1px solid var(--border); font-size: .92rem; color: #7b848c; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) {
+  .sidebar { position: static; width: 100%; border-right: 0; border-bottom: 1px solid var(--border); padding: 1.8rem 1.5rem; }
+  .sidebar nav { display: flex; gap: 1.5rem; margin-top: 1.2rem; border: 0; }
+  .sidebar nav a { border: 0; padding: .3rem 0; }
+  .sidebar .social-bottom { display: none; }  /* icons stay visible in the top bar */
+  .main { margin-left: 0; }
+  .topbar { padding: 0 1.5rem; position: static; }
+  .wrap { padding: 0 1.5rem; }
+  .banner { flex-direction: column-reverse; text-align: left; gap: 2rem; }
+  .banner h1 { font-size: 2.2rem; }
+  .photo { width: 220px; height: 220px; align-self: center; }
+  html { scroll-padding-top: 16px; }
+}
+@media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+
+<body>
+
+<!-- =================================================================
+     LEFT SIDEBAR (stays fixed on screen on desktop)
+     Your name and job title are set here. Nav links jump to the
+     sections below - the "href" must match each section's id.
+     ================================================================= -->
+<aside class="sidebar">
+  <!-- EDIT 7a: Change your name and title here if needed -->
+  <div class="name">Ayodele Jadesola</div>
+  <div class="job">Data Analyst skilled in Excel, SQL and Power BI</div>
+
+  <nav aria-label="Main navigation">
+    <a href="#about" class="active">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Social icons at the bottom of the sidebar -->
+  <div class="social-bottom">
+    <!-- EDIT 7b: Social links. Replace each href with your own link.
+         To remove an icon, delete its whole <li>...</li> line.
+         To add GitHub, remove the "<!--" and "-->" around the GitHub line. -->
+    <ul class="social">
+      <li><a href="https://www.linkedin.com/in/jadesola-ayodele-a09206429/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+      <li><a href="mailto:ayodelejadesola0707@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+      <!-- <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li> -->
+    </ul>
+  </div>
+</aside>
+
+<div class="main">
+
+  <!-- =================================================================
+       TOP HEADER BAR - "Portfolio" logo + social icons
+       (Same links as the sidebar. If you change one, change both.)
+       ================================================================= -->
+  <header class="topbar">
+    <a href="#about" class="logo">Port<span>folio</span></a>
+    <ul class="social">
+      <li><a href="https://www.linkedin.com/in/jadesola-ayodele-a09206429/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+      <li><a href="mailto:ayodelejadesola0707@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+      <!-- <li><a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li> -->
+    </ul>
+  </header>
+
+  <div class="wrap">
+
+    <!-- =================================================================
+         ABOUT / BANNER
+         Bio on the left, circular photo on the right.
+         ================================================================= -->
+    <section id="about" class="banner">
+      <div class="banner-text">
+        <h1>Turning raw data into meaningful insights.</h1>
+
+        <!-- EDIT: Your bio. Change the text between the <p> tags.
+             Add another paragraph by copying a whole <p>...</p> line. -->
+        <p>I am an aspiring Data Analyst with a background in data analysis and a growing passion for transforming raw data into meaningful insights. I work with tools such as Microsoft Excel, SQL, and Power BI to clean, analyze, visualize, and interpret data to support informed decision-making.</p>
+        <p>I am continuously developing my technical and problem-solving skills through practical projects and real-world data challenges. I am open to freelance opportunities, internships, and entry-level roles in data analysis, reporting, and business intelligence.</p>
+
+        <a href="#contact" class="btn">Get in touch</a>
+      </div>
+
+      <!-- =============================================================
+           EDIT 1: PROFILE PHOTO
+           Step 1: Put your photo in the "images" folder, e.g. images/profile.jpg
+                   (a square photo works best).
+           Step 2: Delete the <i ...></i> placeholder icon line below.
+           Step 3: Remove the "<!--" and "-->" around the <img> line,
+                   and make sure src matches your file name exactly
+                   (upper/lower case matters on GitHub).
+           ============================================================= -->
+      <div class="photo">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+        <!-- <img src="images/profile.jpg" alt="Photo of Ayodele Jadesola"> -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PROJECTS
+         Each project is one "card" (a block starting with <article class="card">
+         and ending with </article>).
+         ================================================================= -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="grid">
+
+        <!-- ==========================================================
+             EDIT 6: HOW TO ADD MORE PROJECTS
+             1. Select everything from the line "START OF CARD" to the
+                line "END OF CARD" (the whole block below).
+             2. Copy it (Ctrl+C).
+             3. Paste it (Ctrl+V) right AFTER the "END OF CARD" line,
+                but BEFORE the closing </div> that ends the grid.
+             4. Change the image, title, description and link in your
+                new copy (see EDIT 2 to 5 inside the card).
+             The grid arranges cards 3 per row on desktop, 2 on tablets,
+             and 1 on phones automatically.
+             ========================================================== -->
+
+        <!-- ================= START OF CARD ================= -->
+        <article class="card">
+
+          <!-- EDIT 2: PROJECT IMAGE
+               Put your image (screenshot of a dashboard, chart, etc.) in the
+               "images" folder, e.g. images/sales-dashboard.png.
+               Then change the file name after "src=" below.
+               Right now it shows an online placeholder. Replace the whole
+               web address with:  images/sales-dashboard.png
+               "alt" describes the image for screen readers - update it too. -->
+          <img src="https://placehold.co/600x360/5e81ac/ffffff?text=Project+Image" alt="Placeholder for project screenshot">
+
+          <div class="card-body">
+            <!-- EDIT 3: PROJECT TITLE - replace the text between the <h3> tags -->
+            <h3>Sales Performance Dashboard</h3>
+
+            <!-- EDIT 4: PROJECT DESCRIPTION - replace the text between the <p> tags.
+                 Aim for 1-3 sentences: what the data was, what tool you
+                 used, and what you found. -->
+            <p>Demo project: a Power BI dashboard that tracks monthly sales, top products and regional performance. Replace this text with details of your own project.</p>
+
+            <!-- EDIT 5: PROJECT LINK - replace the # with the web address of
+                 your project (GitHub repo, Power BI report, Google Drive file...).
+                 Example: href="https://github.com/you/my-project"
+                 "target=_blank" opens it in a new tab. "#" means "go nowhere yet". -->
+            <a href="#" class="btn" target="_blank" rel="noopener">View Project</a>
+          </div>
+        </article>
+        <!-- ================== END OF CARD ================== -->
+
+        <!-- Paste your copied cards here (see EDIT 6 above) -->
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CONTACT
+         ================================================================= -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p style="margin-bottom:1.2rem;">Open to freelance work, internships and entry-level roles. Let's talk.</p>
+
+      <!-- EDIT 7c: Contact details.
+           Email: change the address in BOTH places (the mailto: part and the visible text).
+           LinkedIn: change the web address in href.
+           Location: just edit the text. -->
+      <ul class="contact-list">
+        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:ayodelejadesola0707@gmail.com">ayodelejadesola0707@gmail.com</a></li>
+        <li><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            <a href="https://www.linkedin.com/in/jadesola-ayodele-a09206429/" target="_blank" rel="noopener">linkedin.com/in/jadesola-ayodele</a></li>
+        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>Nigeria</span></li>
+      </ul>
+    </section>
+
+    <!-- =================================================================
+         FOOTER
+         The year updates itself automatically. Change the name if needed.
+         ================================================================= -->
+    <footer>
+      &copy; <span id="year">2026</span> Ayodele Jadesola. All rights reserved.
+    </footer>
+
+  </div>
+</div>
+
+<script>
+  // Sets the current year in the footer automatically - no need to edit.
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Highlights the sidebar link of the section you are viewing - no need to edit.
+  const links = document.querySelectorAll('.sidebar nav a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  window.addEventListener('scroll', () => {
+    let current = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) current = i; });
+    links.forEach((a, i) => a.classList.toggle('active', i === current));
+  }, { passive: true });
+</script>
+</body>
+</html>
